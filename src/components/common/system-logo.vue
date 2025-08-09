@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 import { useSysSettingStore } from '@/store/modules/sys-setting'
+import defaultLogoUrl from '@/assets/aritotthings/logo.svg?url'
+
 defineOptions({ name: 'SystemLogo' })
 const sysSettingStore = useSysSettingStore()
 export interface Props {
@@ -18,7 +20,7 @@ withDefaults(defineProps<Props>(), {
     <!-- {{sysSettingStore  }} -->
     <n-image
       :width="width"
-      :src="sysSettingStore.logo_background === '' ? '/favicon.svg' : sysSettingStore.logo_background"
+      :src="sysSettingStore.logo_background === '' ? defaultLogoUrl : sysSettingStore.logo_background"
     />
     <!-- <v-else icon-local-logo /> -->
   </div>
