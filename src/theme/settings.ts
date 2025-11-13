@@ -1,10 +1,10 @@
 /** Default theme settings */
 export const themeSettings: App.Theme.ThemeSetting = {
   themeScheme: 'light',
-  themeColor: '#646cff',
+  themeColor: '#0F5FFF',
   otherColor: {
-    info: '#2080f0',
-    success: '#52c41a',
+    info: '#0F5FFF',
+    success: '#00A36C',
     warning: '#faad14',
     error: '#f5222d'
   },

@@ -3,10 +3,15 @@
 
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href="/src/assets/aritotthings/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>%VITE_APP_TITLE%</title>
+    <title>AritotThings</title>
     <!-- <script src="/EasyWasmPlayer.js"></script> -->
+    <script type="module">
+      import faviconUrl from '/src/assets/aritotthings/favicon.svg?url'
+      const link = document.querySelector('link[rel="icon"]')
+      if (link && faviconUrl) link.href = faviconUrl
+    </script>
   </head>
 
   <body>

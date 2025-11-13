@@ -20,6 +20,11 @@ async function setupApp() {
   const sysSettingStore = useSysSettingStore()
   // 确保系统设置在应用启动时加载
   await sysSettingStore.initSysSetting()
+  // 如果后端未提供系统标题，设置默认品牌名，并更新页面标题
+  if (!sysSettingStore.system_name) {
+    sysSettingStore.$patch({ system_name: 'AritotThings' })
+  }
+  document.title = sysSettingStore.system_name || 'AritotThings'
   // 监听 system_name 的变化，并根据变化动态更新国际化消息
   watch(
     () => sysSettingStore.system_name,
@@ -32,6 +37,8 @@ async function setupApp() {
           }
         })
       })
+      // 同步更新页面标题
+      document.title = newSystemName || 'AritotThings'
     },
     { immediate: true }
   )
